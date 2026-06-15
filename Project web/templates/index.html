@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Manajemen Data Mahasiswa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=5.0">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <h1 class="brand-title">Sistem Manajemen Data Mahasiswa</h1>
+            
+            <div class="navbar-right">
+                <div class="user-profile">
+                    <span class="user-icon">👤</span>
+                    <span class="user-name">Halo, {{ session['user'] if session.get('user') else 'Pengguna' }}</span>
+                </div>
+                <a href="/logout" class="btn-logout">Log Out</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        
+        <div class="left-column">
+            
+            <section class="form-section">
+                <div class="card-header-form">Input Data Mahasiswa</div>
+                <div class="form-body">
+                    <form action="/tambah" method="POST">
+                        <div class="form-group-dash">
+                            <label>NIM</label>
+                            <input type="text" name="nim" placeholder="Masukkan NIM" required>
+                        </div>
+                        <div class="form-group-dash">
+                            <label>Nama Mahasiswa</label>
+                            <input type="text" name="nama" placeholder="Masukkan Nama Lengkap" required>
+                        </div>
+                        <div class="form-group-dash">
+                            <label>Jurusan</label>
+                            <select name="jurusan">
+                                <option value="Teknik Informatika">Teknik Informatika</option>
+                                <option value="Sistem Informasi">Sistem Informasi</option>
+                                <option value="Manajemen">Manajemen</option>
+                                <option value="Akuntansi">Akuntansi</option>
+                                <option value="Teknik Sipil">Teknik Sipil</option>
+                                <option value="Teknik Elektro">Teknik Elektro</option>
+                                <option value="Teknik Mesin">Teknik Mesin</option>
+                            </select>
+                        </div>
+                        <div class="form-group-dash">
+                            <label>Email</label>
+                            <input type="email" name="email" placeholder="nama@email.com" required>
+                        </div>
+                        <div class="form-group-dash">
+                            <label>No Telepon</label>
+                            <input type="text" name="telp" placeholder="08xxxxxxxxxx" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Simpan Data</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <div class="header-update">Update Data Mahasiswa</div>
+                <div class="form-body">
+                    <form action="/edit" method="POST">
+                        <p style="font-size: 11px; color: #777777; margin-bottom: 12px; font-style: italic;">
+                            *Cari NIM Target terlebih dahulu untuk memperbarui data mahasiswa.
+                        </p>
+                        <div class="form-group-dash">
+                            <label>NIM Target</label>
+                            <input type="text" name="nim" placeholder="NIM yang akan diedit" required>
+                        </div>
+                        <div class="form-group-dash">
+                            <label>Nama Baru</label>
+                            <input type="text" name="nama" placeholder="Nama Baru" required>
+                        </div>
+                        <div class="form-group-dash">
+                            <label>Jurusan Baru</label>
+                            <select name="jurusan">
+                                <option value="Teknik Informatika">Teknik Informatika</option>
+                                <option value="Sistem Informasi">Sistem Informasi</option>
+                                <option value="Manajemen">Manajemen</option>
+                                <option value="Akuntansi">Akuntansi</option>
+                                <option value="Teknik Sipil">Teknik Sipil</option>
+                                <option value="Teknik Elektro">Teknik Elektro</option>
+                                <option value="Teknik Mesin">Teknik Mesin</option>
+                            </select>
+                        </div>
+                        <div class="form-group-dash">
+                            <label>Email Baru</label>
+                            <input type="email" name="email" placeholder="nama_baru@email.com" required>
+                        </div>
+                        <div class="form-group-dash">
+                            <label>No Telp Baru</label>
+                            <input type="text" name="telp" placeholder="08xxxxxxxxxx" required>
+                        </div>
+                        <button type="submit" class="btn-update">Update Data</button>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+
+        <section class="table-section">
+            <div class="table-header-dash">
+                <span class="table-title">Daftar Mahasiswa (Sorted by NIM)</span>
+                <a href="/ekspor" class="btn-export">Ekspor ke CSV (.Excel)</a>
+            </div>
+            
+            <div class="search-container">
+                <form action="/dashboard" method="GET" style="display: flex; gap: 8px; width: 100%;">
+                    <input type="text" name="cari" class="search-input" placeholder="Cari berdasarkan NIM..." value="{{ keyword or '' }}">
+                    <button type="submit" class="btn-search">Cari</button>
+                    {% if keyword %}
+                        <a href="/dashboard" class="btn-reset">Reset</a>
+                    {% endif %}
+                </form>
+            </div>
+            
+            {% if pesan_cari %}
+                <div class="alert-info-search">
+                    ℹ️ {{ pesan_cari }}
+                </div>
+            {% endif %}
+
+            <div class="table-body">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIM</th>
+                            <th>Nama</th>
+                            <th>Jurusan</th>
+                            <th>Email</th>
+                            <th>No Telp</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if mahasiswa %}
+                            {% for m in mahasiswa %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ m.nim }}</td>
+                                <td>{{ m.nama }}</td>
+                                <td>{{ m.jurusan }}</td>
+                                <td>{{ m.email }}</td>
+                                <td>{{ m.telp }}</td>
+                                <td>
+                                    <a href="/hapus/{{ m.nim }}" onclick="return confirm('Apakah kamu yakin ingin menghapus data ini?')" class="btn-delete">Hapus</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="7" class="text-empty">Belum ada data atau data tidak ditemukan.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

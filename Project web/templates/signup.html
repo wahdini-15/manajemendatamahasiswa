@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Manajemen Mahasiswa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <h3 class="title-signup">DAFTAR AKUN</h3>
+            
+            <form action="/signup" method="POST">
+                <div class="form-group">
+                    <label>Username Baru</label>
+                    <input type="text" name="username" placeholder="Gunakan huruf & angka" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" id="inputPasswordSign" placeholder="Minimal 6 karakter" required>
+                </div>
+
+                <div class="show-password-container">
+                    <input type="checkbox" id="centangPasswordSign">
+                    <label for="centangPasswordSign">Tampilkan Sandi</label>
+                </div>
+                
+                <button type="submit" class="btn btn-signup">Daftar Sekarang</button>
+            </form>
+            
+            <p class="switch-page">Sudah punya akun? <a href="/">Login di sini</a></p>
+        </div>
+    </div>
+    <script>
+        const inputPasswordSign = document.getElementById('inputPasswordSign');
+        const centangPasswordSign = document.getElementById('centangPasswordSign');
+
+        centangPasswordSign.addEventListener('change', function() {
+            if (this.checked) {
+                inputPasswordSign.type = 'text'; // Mengubah bintang jadi teks asli
+            } else {
+                inputPasswordSign.type = 'password'; // Mengubah balik jadi bintang
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Manajemen Mahasiswa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <h3 class="title-login">LOGIN SISTEM</h3>
+            
+            <form action="/login" method="POST">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" placeholder="Masukkan username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" id="inputPassword" placeholder="Masukkan password" required>
+                </div>
+                <div class="show-password-container">
+                    <input type="checkbox" id="centangPassword">
+                    <label for="centangPassword">Tampilkan Sandi</label>
+                </div>
+                <button type="submit" class="btn btn-login">Masuk</button>
+            </form>
+            
+            <p class="switch-page">Belum punya akun? <a href="/signup">Daftar di sini</a></p>
+        </div>
+    </div>
+    <script>
+        const inputPassword = document.getElementById('inputPassword');
+        const centangPassword = document.getElementById('centangPassword');
+
+        centangPassword.addEventListener('change', function() {
+            if (this.checked) {
+                inputPassword.type = 'text'; // Mengubah bintang jadi teks kelihatan
+            } else {
+                inputPassword.type = 'password'; // Mengubah balik jadi bintang
+            }
+        });
+    </script>
+</body>
+</html>
